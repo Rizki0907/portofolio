@@ -1,0 +1,139 @@
+.tech-profile-container {
+  position: relative;
+  width: 400px;
+  height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* --- 1. ROTATING RINGS --- */
+.tech-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.1); /* Violet glow */
+}
+
+.outer-ring {
+  width: 380px;
+  height: 380px;
+  border-top: 2px solid #8b5cf6; /* Violet */
+  border-bottom: 2px solid #8b5cf6;
+  animation: spin 20s linear infinite;
+}
+
+.middle-ring {
+  width: 340px;
+  height: 340px;
+  border-left: 2px solid #06b6d4; /* Cyan */
+  border-right: 2px solid #06b6d4;
+  animation: spin 15s linear infinite reverse;
+}
+
+.inner-ring {
+  width: 310px;
+  height: 310px;
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  animation: spin 30s linear infinite;
+}
+
+/* --- 2. PROFILE IMAGE --- */
+.profile-wrapper {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  padding: 6px;
+  background: linear-gradient(135deg, #8b5cf6, #06b6d4); /* Gradient border */
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
+  z-index: 10;
+}
+
+.image-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  background: #000;
+}
+
+.profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(20%) contrast(1.1); /* Sedikit filter biar cool */
+}
+
+/* SCANNER EFFECT */
+.scanner-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: #06b6d4;
+  box-shadow: 0 0 10px #06b6d4;
+  opacity: 0.6;
+  animation: scan 3s ease-in-out infinite;
+}
+
+.overlay-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 60%, rgba(0, 0, 0, 0.6) 100%);
+}
+
+/* --- 3. FLOATING BADGES --- */
+.floating-badge {
+  position: absolute;
+  background: rgba(20, 20, 20, 0.8);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 8px 16px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  z-index: 20;
+}
+
+/* Posisi Badge Mengelilingi Foto */
+.badge-1 { top: 15%; right: 5%; animation: float 4s ease-in-out infinite; }
+.badge-2 { bottom: 15%; left: 0%; animation: float 5s ease-in-out infinite 0.5s; }
+.badge-3 { bottom: 10%; right: 10%; animation: float 4.5s ease-in-out infinite 1s; }
+
+/* --- ANIMATIONS --- */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes scan {
+  0% { top: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Responsif untuk HP */
+@media (max-width: 768px) {
+  .tech-profile-container {
+    width: 300px;
+    height: 300px;
+  }
+  .outer-ring { width: 280px; height: 280px; }
+  .middle-ring { width: 250px; height: 250px; }
+  .inner-ring { width: 230px; height: 230px; }
+  .profile-wrapper { width: 200px; height: 200px; }
+}
