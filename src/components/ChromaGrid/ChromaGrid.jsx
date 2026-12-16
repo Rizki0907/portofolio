@@ -11,7 +11,6 @@ export const ChromaGrid = ({
   columns = 3,
   rows = 2,
   damping = 0.45,
-  fadeOut = 0.6,
   ease = "power3.out",
 }) => {
   const rootRef = useRef(null);
@@ -23,9 +22,6 @@ export const ChromaGrid = ({
   useEffect(() => {
     const el = rootRef.current;
     if (!el) return;
-
-    const setX = gsap.quickSetter(el, "--x", "px");
-    const setY = gsap.quickSetter(el, "--y", "px");
 
     const handleMouseMove = (e) => {
       const rect = el.getBoundingClientRect();
@@ -54,14 +50,14 @@ export const ChromaGrid = ({
   };
 
   // Helper Icon yang lebih variatif
-  const getProjectIcon = (title) => {
-    if (!title) return <FiCode />;
-    const t = title.toLowerCase();
-    if (t.includes("prediction") || t.includes("learning") || t.includes("ai")) return <FiCpu />;
-    if (t.includes("analisis") || t.includes("sentiment") || t.includes("mining")) return <FiBarChart2 />;
-    if (t.includes("app") || t.includes("mobile") || t.includes("detection")) return <FiLayers />;
-    if (t.includes("website") || t.includes("portfolio")) return <FiCode />;
-    return <FiDatabase />;
+  const getProjectIcon = (title, category = "") => {
+    const t = `${title || ""} ${category || ""}`.toLowerCase();
+    if (t.includes("gnn") || t.includes("graph") || t.includes("biometric") || t.includes("ai") || t.includes("forecast") || t.includes("prediction") || t.includes("learning")) return <FiCpu />;
+    if (t.includes("dashboard") || t.includes("analytics") || t.includes("spatial") || t.includes("poverty") || t.includes("energy")) return <FiBarChart2 />;
+    if (t.includes("defect") || t.includes("vision") || t.includes("sound") || t.includes("audio") || t.includes("river") || t.includes("routing")) return <FiActivity />;
+    if (t.includes("warehouse") || t.includes("dwh") || t.includes("data")) return <FiDatabase />;
+    if (t.includes("app") || t.includes("web")) return <FiLayers />;
+    return <FiCode />;
   };
 
   return (
@@ -128,7 +124,7 @@ export const ChromaGrid = ({
                                 className="text-6xl drop-shadow-lg"
                                 style={{ color: '#fff' }}
                              >
-                                {getProjectIcon(c.title)}
+                                {getProjectIcon(c.title, c.category)}
                              </div>
                              
                              {/* Orbit Ring Putih Tipis */}
@@ -150,13 +146,20 @@ export const ChromaGrid = ({
                     </span>
                 )}
 
+                {/* Badge Prestasi / Konteks */}
+                {c.badge && (
+                  <div className="absolute top-3 left-3 z-20 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide bg-black/60 backdrop-blur-md text-white border border-white/15">
+                    {c.badge}
+                  </div>
+                )}
+
                 {/* Hover Reveal Button */}
                 <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6 backdrop-blur-[2px]">
                     <div 
                         className="transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 text-white px-5 py-2 rounded-full flex items-center gap-2 text-sm font-bold shadow-lg border border-white/20"
                         style={{ background: c.borderColor || '#333' }}
                     >
-                        <span>Lihat Detail</span>
+                        <span>View Details</span>
                         <FiArrowUpRight />
                     </div>
                 </div>
@@ -182,8 +185,8 @@ export const ChromaGrid = ({
                             className="w-2 h-2 rounded-full shadow-[0_0_8px_currentColor]" 
                             style={{ backgroundColor: c.borderColor || 'white', color: c.borderColor }} 
                         />
-                        <span className="text-[10px] text-zinc-500 font-mono tracking-wider uppercase">
-                             Data Science
+                        <span className="text-[10px] text-zinc-500 font-mono tracking-wider uppercase truncate max-w-[140px]">
+                             {c.category || "Data Science"}
                         </span>
                      </div>
                      <span 

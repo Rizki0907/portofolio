@@ -110,7 +110,7 @@
   color: #fff;
   font-family: system-ui, sans-serif;
   display: grid;
-  row-gap: rem;
+  row-gap: 0.75rem;
   column-gap: 0.75rem;
 }
 

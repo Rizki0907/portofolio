@@ -2,11 +2,11 @@
   "name": "portofolio-rizki-piji",  
   "private": true,
   "version": "1.0.0",
-  "homepage": "https://github.com/Rizki0907/portofolio", 
+  "homepage": "https://rizki0907.github.io/portofolio/", 
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && cp dist/index.html dist/404.html",
+    "build": "vite build && node -e \"require('fs').copyFileSync('dist/index.html', 'dist/404.html')\"",
     "lint": "eslint .",
     "preview": "vite preview",
     "deploy": "gh-pages -d dist"

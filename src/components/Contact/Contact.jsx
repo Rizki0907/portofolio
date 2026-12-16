@@ -7,7 +7,7 @@ const contactData = [
     id: "email",
     icon: <FiMail />,
     label: "Email",
-    value: "rizkipiji0907@gmail.com",
+    value: "rizkifathoni09@gmail.com",
     action: "copy",
     color: "#ef4444", // Merah
   },
@@ -23,8 +23,8 @@ const contactData = [
     id: "linkedin",
     icon: <FiLinkedin />,
     label: "LinkedIn",
-    value: "linkedin.com/in/rizkipiji", // Ganti dengan link aslimu
-    link: "www.linkedin.com/in/rizki-piji-fathoni-951b38377",
+    value: "linkedin.com/in/rizki-piji-fathoni",
+    link: "https://www.linkedin.com/in/rizki-piji-fathoni-951b38377/",
     action: "link",
     color: "#0ea5e9", // Biru LinkedIn
   },
@@ -32,7 +32,7 @@ const contactData = [
     id: "github",
     icon: <FiGithub />,
     label: "GitHub",
-    value: "github.com/pijizzz",
+    value: "github.com/Rizki0907",
     link: "https://github.com/Rizki0907",
     action: "link",
     color: "#f5f5f5", // Putih GitHub

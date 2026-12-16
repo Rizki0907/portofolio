@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { FiX, FiGithub } from 'react-icons/fi'; // Pastikan sudah install: npm install react-icons
+import { FiX, FiGithub, FiExternalLink } from 'react-icons/fi';
 
 const ProjectModal = ({ isOpen, onClose, project }) => {
   // State untuk mengontrol animasi penutupan
@@ -39,7 +39,7 @@ const ProjectModal = ({ isOpen, onClose, project }) => {
       {/* Modal Content */}
       <div
         onClick={(e) => e.stopPropagation()} // Mencegah modal tertutup saat diklik di dalam
-        className={`bg-zinc-900 border border-zinc-800 rounded-2xl shadow-2xl w-full max-w-lg transform transition-transform duration-300 ${isClosing ? 'animate-out' : 'animate-in'}`}
+        className={`bg-zinc-900 border border-zinc-800 rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto transform transition-transform duration-300 ${isClosing ? 'animate-out' : 'animate-in'}`}
         // Gunakan border color dari project jika ingin lebih berwarna:
         style={{ borderColor: project.borderColor || '#333' }} 
       >
@@ -69,42 +69,82 @@ const ProjectModal = ({ isOpen, onClose, project }) => {
         )}
 
         <div className="p-8 flex flex-col gap-4">
-            <div className="flex justify-between items-start">
+            <div className="flex justify-between items-start gap-3">
                 <div>
-                    <h2 className="text-3xl font-bold text-white mb-1">{project.title}</h2>
-                    <p className="text-sm font-medium opacity-70" style={{ color: project.borderColor || '#a1a1aa' }}>
+                    {project.badge && (
+                      <span
+                        className="inline-block text-xs font-semibold px-3 py-1 rounded-full mb-2 border"
+                        style={{
+                          color: project.borderColor || '#a1a1aa',
+                          borderColor: `${project.borderColor || '#52525b'}60`,
+                          backgroundColor: `${project.borderColor || '#52525b'}15`,
+                        }}
+                      >
+                        {project.badge}
+                      </span>
+                    )}
+                    <h2 className="text-2xl sm:text-3xl font-bold text-white mb-1">{project.title}</h2>
+                    <p className="text-sm font-medium opacity-80" style={{ color: project.borderColor || '#a1a1aa' }}>
                         {project.subtitle}
                     </p>
                 </div>
                 <button
                     onClick={handleClose}
-                    className="text-zinc-400 hover:text-white transition-colors p-2 rounded-full hover:bg-zinc-800"
+                    aria-label="Close modal"
+                    className="text-zinc-400 hover:text-white transition-colors p-2 rounded-full hover:bg-zinc-800 shrink-0"
                 >
                     <FiX size={24} />
                 </button>
             </div>
 
             {/* --- GARIS PEMISAH --- */}
-            <hr className="border-zinc-800 my-2" />
+            <hr className="border-zinc-800 my-1" />
 
             {/* --- DESKRIPSI LENGKAP --- */}
-            <p className="text-zinc-300 text-base leading-relaxed text-justify">
+            <p className="text-zinc-300 text-sm sm:text-base leading-relaxed">
                 {project.fullDescription}
             </p>
 
-            <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center justify-center gap-2 font-bold p-4 px-6 rounded-xl w-full cursor-pointer transition-all duration-300 hover:-translate-y-1 shadow-lg hover:shadow-violet-500/20"
-                style={{ 
-                    backgroundColor: project.borderColor || '#7c3aed', // Pakai warna spesifik project
-                    color: '#fff'
-                }}
-            >
-                <FiGithub size={20} />
-                <span>View Source Code</span>
-            </a>
+            {/* --- TECH STACK TAGS --- */}
+            {project.tags?.length > 0 && (
+              <div className="flex flex-wrap gap-2 pt-1">
+                {project.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="text-xs font-mono px-2.5 py-1 rounded-md bg-zinc-800/80 text-zinc-300 border border-zinc-700/80"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            <div className="mt-4 flex flex-col sm:flex-row gap-3">
+              {project.demoUrl && (
+                <a
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 font-bold p-3.5 px-5 rounded-xl flex-1 cursor-pointer transition-transform duration-300 hover:-translate-y-0.5 border border-white/20 bg-white/10 text-white hover:bg-white/15"
+                >
+                    <FiExternalLink size={18} />
+                    <span>Live Dashboard</span>
+                </a>
+              )}
+              <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 font-bold p-3.5 px-5 rounded-xl flex-1 cursor-pointer transition-transform duration-300 hover:-translate-y-0.5 shadow-lg"
+                  style={{ 
+                      backgroundColor: project.borderColor || '#7c3aed',
+                      color: '#fff'
+                  }}
+              >
+                  <FiGithub size={18} />
+                  <span>View Source Code</span>
+              </a>
+            </div>
         </div>
       </div>
 
