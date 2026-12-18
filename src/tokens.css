@@ -1,0 +1,95 @@
+:root {
+  --text-xs: 0.78rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.18rem;
+  --text-xl: 1.45rem;
+  --text-2xl: 1.85rem;
+  --text-3xl: 2.35rem;
+  --text-display-s: clamp(1.85rem, 2.8vw + 0.4rem, 2.75rem);
+  --text-display: clamp(2.35rem, 3.6vw + 0.5rem, 3.75rem);
+  --text-section: clamp(1.65rem, 2.1vw + 0.4rem, 2.45rem);
+  --text-title: clamp(1.1rem, 0.65vw + 0.75rem, 1.35rem);
+  --text-lead: clamp(1rem, 0.3vw + 0.88rem, 1.15rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Light Mineral Paper Palette */
+  --color-paper: oklch(97.5% 0.006 210);
+  --color-paper-2: oklch(94.8% 0.009 210);
+  --color-paper-3: oklch(99.2% 0.002 210);
+  --color-ink: oklch(19% 0.022 225);
+  --color-ink-2: oklch(34% 0.018 225);
+  --color-muted: oklch(46% 0.015 222);
+  --color-rule: oklch(86% 0.012 215);
+  --color-accent: oklch(48% 0.13 172);
+  --color-accent-soft: oklch(92% 0.035 172);
+  --color-accent-ink: oklch(98.5% 0.004 172);
+  --color-focus: oklch(54% 0.18 172);
+  --color-award: oklch(40% 0.12 68);
+  --color-award-soft: oklch(94.5% 0.035 78);
+  --color-error: oklch(52% 0.19 27);
+  --color-success: oklch(50% 0.12 150);
+
+  /* Maritime Slate Dark Palette (Cover, Outro & Dark Toggle) */
+  --color-dark-paper: oklch(16.5% 0.026 226);
+  --color-dark-paper-2: oklch(21.5% 0.026 226);
+  --color-dark-paper-3: oklch(25% 0.028 224);
+  --color-dark-ink: oklch(95.5% 0.007 210);
+  --color-dark-ink-2: oklch(82% 0.012 215);
+  --color-dark-muted: oklch(68% 0.014 218);
+  --color-dark-rule: oklch(31% 0.024 224);
+  --color-dark-accent: oklch(72% 0.14 172);
+  --color-dark-accent-soft: oklch(26% 0.045 174);
+  --color-dark-accent-ink: oklch(16% 0.03 174);
+  --color-dark-award: oklch(78% 0.14 78);
+  --color-dark-award-soft: oklch(27% 0.05 76);
+
+  /* Outer Desktop Viewport Ground */
+  --color-stage: oklch(13.5% 0.02 226);
+  --color-stage-border: oklch(28% 0.024 224);
+  --color-qr-bg: oklch(98.5% 0.003 210);
+  --color-qr-fg: oklch(17% 0.025 226);
+  --shadow-slide: 0 22px 60px oklch(8% 0.02 228 / 0.45);
+  --shadow-card: 0 1px 3px oklch(19% 0.02 225 / 0.06);
+
+  --font-display: "Clash Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-outlier: var(--font-display);
+  --radius-card: 10px;
+  --radius-sm: 6px;
+  --radius-pill: 999px;
+  --tracking-display: -0.025em;
+}
+
+:root {
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 36px;
+  --space-2xl: 48px;
+  --space-3xl: 72px;
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 380ms;
+  --container: 1280px;
+  --gutter: 32px;
+  --gap-columns: 24px;
+  --z-base: 1;
+  --z-raised: 10;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --rule-hair: 1px;
+}
+
+@media screen and (max-width: 64rem) {
+  :root {
+    --gutter: 16px;
+    --gap-columns: 16px;
+  }
+}
