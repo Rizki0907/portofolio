@@ -30,7 +30,7 @@ function SlideFolio({ section, context, page }) {
         <span className="slide-folio__sep" aria-hidden="true" />
         <span>{context}</span>
       </div>
-      <span className="slide-folio__page">{page} / 10</span>
+      <span className="slide-folio__page">{page} / 12</span>
     </header>
   );
 }
@@ -94,7 +94,7 @@ function App() {
 
   return (
     <div data-deck-mode={contentMode}>
-      {/* Floating Web Navigation & Print Controls (hidden when Ctrl+P) */}
+      {/* Floating Web Toolbar (hidden automatically when Ctrl+P) */}
       <nav className="deck-toolbar no-print" aria-label="Slide deck controls">
         <div className="deck-toolbar__inner">
           <div className="deck-toolbar__brand">
@@ -125,7 +125,7 @@ function App() {
               onClick={() => setLang((prev) => (prev === "id" ? "en" : "id"))}
               aria-label="Switch language"
             >
-              <FiGlobe size={15} aria-hidden="true" />
+              <FiGlobe size={14} aria-hidden="true" />
               <span>{lang === "id" ? "ID / EN" : "EN / ID"}</span>
             </button>
 
@@ -135,12 +135,12 @@ function App() {
               onClick={() =>
                 setContentMode((prev) => (prev === "light" ? "dark" : "light"))
               }
-              aria-label="Toggle content slide surface"
+              aria-label="Toggle slide theme"
             >
               {contentMode === "light" ? (
-                <FiMoon size={15} aria-hidden="true" />
+                <FiMoon size={14} aria-hidden="true" />
               ) : (
-                <FiSun size={15} aria-hidden="true" />
+                <FiSun size={14} aria-hidden="true" />
               )}
               <span>
                 {contentMode === "light"
@@ -154,17 +154,18 @@ function App() {
               className="tool-btn tool-btn--primary"
               onClick={() => window.print()}
             >
-              <FiPrinter size={15} aria-hidden="true" />
+              <FiPrinter size={14} aria-hidden="true" />
               <span>{t.toolbar.printBtn}</span>
             </button>
           </div>
         </div>
       </nav>
 
-      {/* 10 Widescreen 16:9 Presentation Slides */}
+      {/* 12 Widescreen 16:9 Presentation Slides */}
       <main className="deck-stage">
-        {/* SLIDE 1: COVER / INTRODUCTION */}
+        {/* SLIDE 01: COVER */}
         <section id="slide-1" data-slide-num="1" className="slide slide--dark">
+          <span className="slide-watermark" aria-hidden="true">01</span>
           <SlideFolio
             section={t.slide1.section}
             context={t.slide1.context}
@@ -174,11 +175,12 @@ function App() {
           <div className="slide-body">
             <div className="cover-grid">
               <div className="cover-copy">
+                <div className="cover-kicker">{t.slide1.kicker}</div>
                 <div>
                   <h1 className="cover-title">{t.slide1.name}</h1>
-                  <p className="cover-role">{t.slide1.role}</p>
+                  <div className="title-rule" />
                 </div>
-
+                <p className="cover-role">{t.slide1.role}</p>
                 <p className="cover-bio">{t.slide1.bio}</p>
 
                 <div className="cover-actions">
@@ -194,44 +196,38 @@ function App() {
                   <button
                     type="button"
                     className="btn-secondary"
-                    onClick={() => scrollToSlide(5)}
+                    onClick={() => scrollToSlide(7)}
                   >
                     <span>{t.slide1.ctaSecondary}</span>
                     <FiArrowUpRight size={16} aria-hidden="true" />
                   </button>
                 </div>
 
-                <div className="cover-pillars">
-                  {t.slide1.pillars.map((pillar) => (
-                    <div key={pillar.title} className="pillar-item">
-                      <h3>{pillar.title}</h3>
-                      <p>{pillar.desc}</p>
+                <div className="cover-stats">
+                  {t.slide1.stats.map((s) => (
+                    <div key={s.label}>
+                      <div className="cover-stat__val">{s.val}</div>
+                      <div className="cover-stat__lbl">{s.label}</div>
                     </div>
-                  ))}
-                </div>
-
-                <div className="cover-tools">
-                  {t.slide1.tools.map((tool) => (
-                    <span key={tool} className="tag">
-                      {tool}
-                    </span>
                   ))}
                 </div>
               </div>
 
-              <figure className="cover-portrait">
-                <img
-                  src="./assets/piji.png"
-                  alt="Rizki Piji Fathoni wearing UNESA jacket"
-                  width="1719"
-                  height="2020"
-                  fetchPriority="high"
-                />
-                <figcaption className="cover-portrait__caption">
+              <div className="cover-portrait-stage">
+                <div className="cover-portrait-arch">
+                  <img
+                    src="./assets/piji.png"
+                    alt="Rizki Piji Fathoni wearing UNESA jacket"
+                    width="1719"
+                    height="2020"
+                    fetchPriority="high"
+                  />
+                </div>
+                <div className="cover-portrait-bar">
                   <span>{t.slide1.portraitRole}</span>
                   <span className="num">{t.slide1.portraitLoc}</span>
-                </figcaption>
-              </figure>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -241,22 +237,200 @@ function App() {
           />
         </section>
 
-        {/* SLIDE 2: INTERNSHIP EXPERIENCE (DKP JAWA TIMUR) */}
+        {/* SLIDE 02: ABOUT & CAPABILITIES (Split Dark/Light) */}
         <section
           id="slide-2"
           data-slide-num="2"
-          className="slide slide--content"
+          className="slide slide--content slide--split"
         >
+          <div className="split-shell">
+            <aside className="anchor-col">
+              <SlideFolio
+                section={t.slide2.section}
+                context={t.slide2.context}
+                page="02"
+              />
+              <div className="slide-body" style={{ justifyContent: "center" }}>
+                <div>
+                  <h2 className="slide-title">{t.slide2.title}</h2>
+                  <div className="title-rule" />
+                </div>
+                <p className="slide-sub">{t.slide2.intro}</p>
+              </div>
+              <SlideFoot
+                left="UNESA S1 Sains Data"
+                right="GPA 3.89 / 4.00"
+              />
+            </aside>
+
+            <div className="content-col">
+              <span className="slide-watermark" aria-hidden="true">02</span>
+              <div className="slide-body" style={{ justifyContent: "space-between" }}>
+                <div className="surface-card">
+                  <div className="pillar-stack">
+                    {t.slide2.pillars.map((pillar) => (
+                      <div key={pillar.num} className="pillar-row">
+                        <span className="pillar-num">{pillar.num}</span>
+                        <div>
+                          <h3>{pillar.title}</h3>
+                          <p>{pillar.desc}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="surface-well">
+                  <h3 style={{ fontSize: "var(--text-sm)", marginBottom: "var(--space-xs)" }}>
+                    {t.slide2.toolsTitle}
+                  </h3>
+                  <div className="tools-matrix">
+                    {t.slide2.tools.map((tool) => (
+                      <span key={tool} className="tag">
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <SlideFoot
+                left="Applied ML, BI & Web Deployment"
+                right="02 / 12"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* SLIDE 03: EDUCATION & HIMASADA (Tinted Grid + Photo Mosaic) */}
+        <section
+          id="slide-3"
+          data-slide-num="3"
+          className="slide slide--content slide--tinted"
+        >
+          <span className="slide-watermark" aria-hidden="true">03</span>
           <SlideFolio
-            section={t.slide2.section}
-            context={t.slide2.context}
-            page="02"
+            section={t.slide3.section}
+            context={t.slide3.context}
+            page="03"
+          />
+
+          <div className="slide-body">
+            <div className="slide-head">
+              <div>
+                <h2 className="slide-title">{t.slide3.title}</h2>
+                <div className="title-rule" />
+                <p className="slide-sub">{t.slide3.sub}</p>
+              </div>
+              <div className="org-logos">
+                <img
+                  src="./assets/org/unesa.png"
+                  alt="Logo Universitas Negeri Surabaya"
+                  width="2363"
+                  height="2363"
+                  className="org-logo"
+                />
+                <img
+                  src="./assets/org/himasada.png"
+                  alt="Logo HIMASADA UNESA"
+                  width="4500"
+                  height="4500"
+                  className="org-logo"
+                />
+              </div>
+            </div>
+
+            <div className="edu-org-grid">
+              <div className="surface-card" style={{ justifyContent: "space-between" }}>
+                <div>
+                  <h3>{t.slide3.edu.program}</h3>
+                  <p className="slide-sub">{t.slide3.edu.campus}</p>
+                  <p className="slide-sub" style={{ marginTop: "var(--space-xs)" }}>
+                    {t.slide3.edu.courses}
+                  </p>
+                </div>
+
+                <hr
+                  style={{
+                    border: "none",
+                    borderTop: "var(--rule-hair) solid var(--color-rule)",
+                    margin: "var(--space-2xs) 0",
+                  }}
+                />
+
+                <div>
+                  <h3>{t.slide3.org.role}</h3>
+                  <p className="slide-sub">{t.slide3.org.period}</p>
+                  <ul className="bullet-list" style={{ marginTop: "var(--space-xs)" }}>
+                    {t.slide3.org.bullets.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div className="himasada-mosaic">
+                <figure className="photo-tile photo-tile--contain">
+                  <img
+                    src={t.slide3.photos.staff.src}
+                    alt={t.slide3.photos.staff.caption}
+                    width="1279"
+                    height="1600"
+                    onClick={() => setPreview(t.slide3.photos.staff)}
+                  />
+                  <figcaption>{t.slide3.photos.staff.caption}</figcaption>
+                </figure>
+
+                <div className="photo-col-right">
+                  <figure className="photo-tile">
+                    <img
+                      src={t.slide3.photos.team.src}
+                      alt={t.slide3.photos.team.caption}
+                      width="4032"
+                      height="2268"
+                      onClick={() => setPreview(t.slide3.photos.team)}
+                    />
+                    <figcaption>{t.slide3.photos.team.caption}</figcaption>
+                  </figure>
+
+                  <figure className="photo-tile">
+                    <img
+                      src={t.slide3.photos.cert.src}
+                      alt={t.slide3.photos.cert.caption}
+                      width="1872"
+                      height="1324"
+                      style={{ objectPosition: "center" }}
+                      onClick={() => setPreview(t.slide3.photos.cert)}
+                    />
+                    <figcaption>{t.slide3.photos.cert.caption}</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <SlideFoot
+            left="S1 Sains Data FMIPA UNESA"
+            right="HIMASADA SENOR & SADAFEST 2025"
+          />
+        </section>
+
+        {/* SLIDE 04: INTERNSHIP EXPERIENCE (DKP JAWA TIMUR) */}
+        <section
+          id="slide-4"
+          data-slide-num="4"
+          className="slide slide--content slide--tinted"
+        >
+          <span className="slide-watermark" aria-hidden="true">04</span>
+          <SlideFolio
+            section={t.slide4.section}
+            context={t.slide4.context}
+            page="04"
           />
 
           <div className="slide-body">
             <div className="intern-grid">
-              <div className="panel">
-                <div className="org-header">
+              <div className="surface-card" style={{ justifyContent: "space-between" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "var(--space-md)" }}>
                   <img
                     src="./assets/org/dkp-jatim.png"
                     alt="Logo DKP Provinsi Jawa Timur"
@@ -265,15 +439,15 @@ function App() {
                     className="org-logo"
                   />
                   <div>
-                    <h2 className="slide-title">{t.slide2.title}</h2>
-                    <p className="slide-sub">{t.slide2.period}</p>
+                    <h2 className="slide-title">{t.slide4.title}</h2>
+                    <p className="slide-sub">{t.slide4.period}</p>
                   </div>
                 </div>
 
-                <p className="slide-sub">{t.slide2.orgDesc}</p>
+                <p className="slide-sub">{t.slide4.orgDesc}</p>
 
                 <div className="milestone-list">
-                  {t.slide2.milestones.map((m) => (
+                  {t.slide4.milestones.map((m) => (
                     <div key={m.date}>
                       <div className="milestone-item__date">{m.date}</div>
                       <h3>{m.title}</h3>
@@ -283,15 +457,15 @@ function App() {
                 </div>
 
                 <ul className="bullet-list">
-                  {t.slide2.responsibilities.map((item) => (
+                  {t.slide4.responsibilities.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
               </div>
 
               <div className="photo-stack">
-                {t.slide2.photos.map((photo) => (
-                  <figure key={photo.src} className="figure-frame">
+                {t.slide4.photos.map((photo) => (
+                  <figure key={photo.src} className="photo-tile">
                     <img
                       src={photo.src}
                       alt={photo.caption}
@@ -308,41 +482,40 @@ function App() {
 
           <SlideFoot
             left="Dinas Kelautan dan Perikanan Provinsi Jawa Timur"
-            right="SAMUDERA Portal Project"
+            right="Grade: Sangat Baik"
           />
         </section>
 
-        {/* SLIDE 3: INTERNSHIP PROJECT SPOTLIGHT (SAMUDERA) */}
+        {/* SLIDE 05: SAMUDERA SPOTLIGHT (Dark Banner Header) */}
         <section
-          id="slide-3"
-          data-slide-num="3"
-          className="slide slide--content"
+          id="slide-5"
+          data-slide-num="5"
+          className="slide slide--content slide--banner"
         >
-          <SlideFolio
-            section={t.slide3.section}
-            context={t.slide3.context}
-            page="03"
-          />
-
-          <div className="slide-body">
+          <div className="slide-banner">
+            <SlideFolio
+              section={t.slide5.section}
+              context={t.slide5.context}
+              page="05"
+            />
             <div className="slide-head">
               <div>
-                <h2 className="slide-title">{t.slide3.title}</h2>
-                <p className="slide-sub">{t.slide3.sub}</p>
+                <h2 className="slide-title">{t.slide5.title}</h2>
+                <p className="slide-sub">{t.slide5.sub}</p>
               </div>
-              <div className="cover-tools">
-                {["React", "Vite", "Express", "Prisma", "Supabase"].map(
-                  (tech) => (
-                    <span key={tech} className="tag tag--accent">
-                      {tech}
-                    </span>
-                  )
-                )}
+              <div className="tools-matrix">
+                {["React", "Vite", "Express", "Prisma", "Supabase"].map((tech) => (
+                  <span key={tech} className="tag tag--accent">
+                    {tech}
+                  </span>
+                ))}
               </div>
             </div>
+          </div>
 
+          <div className="slide-banner__inner">
             <div className="spotlight-grid">
-              <figure className="screen-figure">
+              <figure className="screen-frame">
                 <img
                   src="./assets/screens/samudera.jpg"
                   alt="SAMUDERA Fisheries Portal Interface"
@@ -363,20 +536,20 @@ function App() {
                     rel="noopener noreferrer"
                     className="link-chip"
                   >
-                    <span>{t.slide3.liveLabel}</span>
+                    <span>{t.slide5.liveLabel}</span>
                     <FiArrowUpRight size={13} aria-hidden="true" />
                   </a>
                 </figcaption>
               </figure>
 
-              <div className="panel">
+              <div className="surface-card" style={{ justifyContent: "space-between" }}>
                 <div>
-                  <h3>{t.slide3.challengeTitle}</h3>
-                  <p className="slide-sub">{t.slide3.challengeText}</p>
+                  <h3>{t.slide5.challengeTitle}</h3>
+                  <p className="slide-sub">{t.slide5.challengeText}</p>
                 </div>
 
                 <div className="stat-row">
-                  {t.slide3.stats.map((s) => (
+                  {t.slide5.stats.map((s) => (
                     <div key={s.label} className="stat-cell">
                       <div className="stat-cell__val">{s.val}</div>
                       <div className="stat-cell__lbl">{s.label}</div>
@@ -385,7 +558,7 @@ function App() {
                 </div>
 
                 <div className="workflow-list">
-                  {t.slide3.steps.map((step) => (
+                  {t.slide5.steps.map((step) => (
                     <div key={step.num} className="workflow-step">
                       <span className="workflow-step__num">{step.num}</span>
                       <p>{step.text}</p>
@@ -397,15 +570,13 @@ function App() {
                   <div className="qr-box">
                     <QrCode
                       value="https://ppid.dkp.jatimprov.go.id/samudera"
-                      size={56}
+                      size={52}
                       label="QR code for SAMUDERA DKP portal"
                     />
                   </div>
                   <div style={{ flex: 1 }}>
-                    <p className="qr-card__title">{t.slide3.qrCaption}</p>
-                    <p className="slide-sub">
-                      https://ppid.dkp.jatimprov.go.id/samudera
-                    </p>
+                    <p className="qr-card__title">{t.slide5.qrCaption}</p>
+                    <p className="slide-sub">ppid.dkp.jatimprov.go.id/samudera</p>
                   </div>
                   <a
                     href="https://github.com/Rizki0907/samudera-dkp"
@@ -413,49 +584,77 @@ function App() {
                     rel="noopener noreferrer"
                     className="link-chip"
                   >
-                    <span>{t.slide3.repoLabel}</span>
+                    <span>{t.slide5.repoLabel}</span>
                     <FiArrowUpRight size={13} aria-hidden="true" />
                   </a>
                 </div>
               </div>
             </div>
-          </div>
 
-          <SlideFoot
-            left="Public Sector Digitalization"
-            right="React + Express + Prisma + Supabase"
-          />
+            <SlideFoot
+              left="Public Sector Fisheries Digitalization"
+              right="React + Express + Prisma + Supabase"
+            />
+          </div>
         </section>
 
-        {/* SLIDE 4: FREELANCE & TEACHING EXPERIENCE */}
+        {/* SLIDE 06: FREELANCE & TEACHING (Verified Profile Visual) */}
         <section
-          id="slide-4"
-          data-slide-num="4"
-          className="slide slide--content"
+          id="slide-6"
+          data-slide-num="6"
+          className="slide slide--content slide--tinted"
         >
+          <span className="slide-watermark" aria-hidden="true">06</span>
           <SlideFolio
-            section={t.slide4.section}
-            context={t.slide4.context}
-            page="04"
+            section={t.slide6.section}
+            context={t.slide6.context}
+            page="06"
           />
 
           <div className="slide-body">
             <div className="slide-head">
               <div>
-                <h2 className="slide-title">{t.slide4.title}</h2>
-                <p className="slide-sub">{t.slide4.sub}</p>
+                <h2 className="slide-title">{t.slide6.title}</h2>
+                <div className="title-rule" />
+                <p className="slide-sub">{t.slide6.sub}</p>
               </div>
             </div>
 
-            <div className="two-col-equal">
-              <article className="panel">
+            <div className="freelance-grid">
+              <figure className="freelance-shot">
+                <img
+                  src={t.slide6.freelance.image}
+                  alt={t.slide6.freelance.caption}
+                  width="1672"
+                  height="941"
+                  onClick={() =>
+                    setPreview({
+                      src: t.slide6.freelance.image,
+                      caption: t.slide6.freelance.caption,
+                    })
+                  }
+                />
+                <figcaption>
+                  <div>
+                    <h3>{t.slide6.freelance.role}</h3>
+                    <p className="slide-sub">{t.slide6.freelance.org}</p>
+                  </div>
+                  <ul className="bullet-list">
+                    {t.slide6.freelance.bullets.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                </figcaption>
+              </figure>
+
+              <article className="surface-card" style={{ justifyContent: "space-between" }}>
                 <div>
-                  <h3>{t.slide4.freelance.role}</h3>
-                  <p className="slide-sub">{t.slide4.freelance.org}</p>
+                  <h3>{t.slide6.teaching.role}</h3>
+                  <p className="slide-sub">{t.slide6.teaching.org}</p>
                 </div>
 
                 <div className="metric-pair">
-                  {t.slide4.freelance.metrics.map((m) => (
+                  {t.slide6.teaching.metrics.map((m) => (
                     <div key={m.label}>
                       <div className="metric-box__num">{m.val}</div>
                       <div className="metric-box__lbl">{m.label}</div>
@@ -464,53 +663,18 @@ function App() {
                 </div>
 
                 <ul className="bullet-list">
-                  {t.slide4.freelance.bullets.map((b) => (
+                  {t.slide6.teaching.bullets.map((b) => (
                     <li key={b}>{b}</li>
                   ))}
                 </ul>
 
-                <div className="cover-tools" style={{ marginTop: "auto" }}>
-                  {[
-                    "Looker Studio",
-                    "Google Sheets",
-                    "Power BI",
-                    "SQL",
-                    "Excel Automation",
-                  ].map((item) => (
-                    <span key={item} className="tag">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </article>
-
-              <article className="panel">
-                <div>
-                  <h3>{t.slide4.teaching.role}</h3>
-                  <p className="slide-sub">{t.slide4.teaching.org}</p>
-                </div>
-
-                <div className="metric-pair metric-pair--three">
-                  {t.slide4.teaching.metrics.map((m) => (
-                    <div key={m.label}>
-                      <div className="metric-box__num">{m.val}</div>
-                      <div className="metric-box__lbl">{m.label}</div>
-                    </div>
-                  ))}
-                </div>
-
-                <ul className="bullet-list">
-                  {t.slide4.teaching.bullets.map((b) => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
-
-                <div className="cover-tools" style={{ marginTop: "auto" }}>
+                <div className="tools-matrix" style={{ marginTop: "auto" }}>
                   {[
                     "Python Fundamentals",
                     "Algorithms",
                     "Code Review",
-                    "Lab Facilitation",
+                    "Looker Studio P2TL",
+                    "Power BI & SQL",
                   ].map((item) => (
                     <span key={item} className="tag">
                       {item}
@@ -522,33 +686,135 @@ function App() {
           </div>
 
           <SlideFoot
-            left="projects.co.id & Fastwork (5-Star Rating)"
+            left="projects.co.id (10.00/10.00) & Fastwork"
             right="S1 Sains Data Universitas Negeri Surabaya"
           />
         </section>
 
-        {/* SLIDE 5: COMPETITION FLAGSHIPS (MUARA & CHARGEIQ) */}
+        {/* SLIDE 07: CASE STUDY #1 MUARA (Split Dark-Left / Light-Right) */}
         <section
-          id="slide-5"
-          data-slide-num="5"
-          className="slide slide--content"
+          id="slide-7"
+          data-slide-num="7"
+          className="slide slide--content slide--split"
         >
+          <div className="split-shell">
+            <aside className="anchor-col">
+              <SlideFolio
+                section={t.slide7.section}
+                context="IKMS 2026"
+                page="07"
+              />
+
+              <div className="slide-body" style={{ justifyContent: "space-between" }}>
+                <div>
+                  <span className="tag tag--award">{t.slide7.badge}</span>
+                  <h2 className="slide-title" style={{ marginTop: "var(--space-xs)" }}>
+                    {t.slide7.title}
+                  </h2>
+                  <div className="title-rule" />
+                  <p className="slide-sub" style={{ marginTop: "var(--space-xs)" }}>
+                    {t.slide7.desc}
+                  </p>
+                </div>
+
+                <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-xs)" }}>
+                  <p className="slide-sub">
+                    <strong>Challenge:</strong> {t.slide7.challenge}
+                  </p>
+                  <p className="slide-sub">
+                    <strong>Solution:</strong> {t.slide7.solution}
+                  </p>
+                </div>
+
+                <div className="stat-row">
+                  {t.slide7.metrics.map((m) => (
+                    <div key={m.label} className="stat-cell">
+                      <div className="stat-cell__val">{m.val}</div>
+                      <div className="stat-cell__lbl">{m.label}</div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="cover-actions">
+                  <a
+                    href={t.slide7.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-chip"
+                  >
+                    <span>Live Dashboard</span>
+                    <FiArrowUpRight size={13} aria-hidden="true" />
+                  </a>
+                  <a
+                    href={t.slide7.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-chip"
+                  >
+                    <span>GitHub Repo</span>
+                    <FiArrowUpRight size={13} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+
+              <SlideFoot left="PT Pertamina Patra Niaga" right="Team Lead (4 Members)" />
+            </aside>
+
+            <div className="content-col">
+              <div className="muara-visuals">
+                <figure className="screen-frame">
+                  <img
+                    src={t.slide7.screen.src}
+                    alt={t.slide7.screen.caption}
+                    width="1600"
+                    height="950"
+                    onClick={() => setPreview(t.slide7.screen)}
+                  />
+                  <figcaption>
+                    <span>{t.slide7.screen.caption}</span>
+                    <span className="num">muara-ikms2026.vercel.app</span>
+                  </figcaption>
+                </figure>
+
+                <figure className="photo-tile">
+                  <img
+                    src={t.slide7.photo.src}
+                    alt={t.slide7.photo.caption}
+                    width="2500"
+                    height="1669"
+                    onClick={() => setPreview(t.slide7.photo)}
+                  />
+                  <figcaption>{t.slide7.photo.caption}</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SLIDE 08: CASE STUDIES #2 & #3 (ChargeIQ & TRACE) */}
+        <section
+          id="slide-8"
+          data-slide-num="8"
+          className="slide slide--content slide--tinted"
+        >
+          <span className="slide-watermark" aria-hidden="true">08</span>
           <SlideFolio
-            section={t.slide5.section}
-            context={t.slide5.context}
-            page="05"
+            section={t.slide8.section}
+            context={t.slide8.context}
+            page="08"
           />
 
           <div className="slide-body">
             <div className="slide-head">
               <div>
-                <h2 className="slide-title">{t.slide5.title}</h2>
-                <p className="slide-sub">{t.slide5.sub}</p>
+                <h2 className="slide-title">{t.slide8.title}</h2>
+                <div className="title-rule" />
+                <p className="slide-sub">{t.slide8.sub}</p>
               </div>
             </div>
 
             <div className="two-col-equal">
-              {t.slide5.projects.map((proj) => (
+              {t.slide8.projects.map((proj) => (
                 <article key={proj.id} className="flagship-card">
                   <div>
                     <div className="flagship-card__title-row">
@@ -567,7 +833,7 @@ function App() {
                     onClick={() =>
                       setPreview({
                         src: proj.image,
-                        caption: `${proj.title} — ${proj.badge}`,
+                        caption: `${proj.title} (${proj.badge})`,
                       })
                     }
                   />
@@ -609,283 +875,32 @@ function App() {
           </div>
 
           <SlideFoot
-            left="MUARA (IKMS 2026 Silver Medal)"
-            right="ChargeIQ (ISFEST 2026 1st Place)"
+            left="ChargeIQ (ISFEST 2026 1st Place)"
+            right="TRACE (GEMASTIK XIX National Finalist)"
           />
         </section>
 
-        {/* SLIDE 6: HONORS & TRACE SPOTLIGHT */}
-        <section
-          id="slide-6"
-          data-slide-num="6"
-          className="slide slide--content"
-        >
-          <SlideFolio
-            section={t.slide6.section}
-            context={t.slide6.context}
-            page="06"
-          />
-
-          <div className="slide-body">
-            <div className="honors-grid">
-              <article className="flagship-card">
-                <div>
-                  <div className="flagship-card__title-row">
-                    <h2 className="flagship-card__title">
-                      {t.slide6.trace.title}
-                    </h2>
-                    <span className="tag tag--award">{t.slide6.trace.badge}</span>
-                  </div>
-                </div>
-
-                <img
-                  src={t.slide6.trace.image}
-                  alt="TRACE biometric dashboard interface"
-                  width="1600"
-                  height="950"
-                  className="flagship-card__media"
-                  onClick={() =>
-                    setPreview({
-                      src: t.slide6.trace.image,
-                      caption: t.slide6.trace.title,
-                    })
-                  }
-                />
-
-                <p className="slide-sub">{t.slide6.trace.desc}</p>
-
-                <div className="flagship-card__actions">
-                  <a
-                    href={t.slide6.trace.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link-chip"
-                  >
-                    <span>Live Dashboard</span>
-                    <FiArrowUpRight size={13} aria-hidden="true" />
-                  </a>
-                  <a
-                    href={t.slide6.trace.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link-chip"
-                  >
-                    <span>GitHub Repo</span>
-                    <FiArrowUpRight size={13} aria-hidden="true" />
-                  </a>
-                </div>
-              </article>
-
-              <div className="panel">
-                <div>
-                  <h3>{t.slide6.honorsTitle}</h3>
-                </div>
-
-                <table className="honors-table">
-                  <thead>
-                    <tr>
-                      <th>Competition</th>
-                      <th>System</th>
-                      <th style={{ textAlign: "right" }}>Result</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {t.slide6.honorsRows.map((row) => (
-                      <tr key={row.event}>
-                        <td>{row.event}</td>
-                        <td>{row.project}</td>
-                        <td className="num">{row.result}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-
-                <figure className="figure-frame" style={{ marginTop: "auto" }}>
-                  <img
-                    src={t.slide6.finalPhoto.src}
-                    alt={t.slide6.finalPhoto.caption}
-                    width="2500"
-                    height="1669"
-                    style={{ maxHeight: "155px", objectFit: "cover" }}
-                    onClick={() => setPreview(t.slide6.finalPhoto)}
-                  />
-                  <figcaption>{t.slide6.finalPhoto.caption}</figcaption>
-                </figure>
-              </div>
-            </div>
-          </div>
-
-          <SlideFoot
-            left="8 National Competition Milestones (2026)"
-            right="Academic GPA: 3.89 / 4.00"
-          />
-        </section>
-
-        {/* SLIDE 7: CERTIFICATIONS & AWARDS */}
-        <section
-          id="slide-7"
-          data-slide-num="7"
-          className="slide slide--content"
-        >
-          <SlideFolio
-            section={t.slide7.section}
-            context={t.slide7.context}
-            page="07"
-          />
-
-          <div className="slide-body">
-            <div className="slide-head">
-              <div>
-                <h2 className="slide-title">{t.slide7.title}</h2>
-                <p className="slide-sub">{t.slide7.sub}</p>
-              </div>
-            </div>
-
-            <div className="cert-grid">
-              {t.slide7.certs.map((cert) => (
-                <article key={cert.title} className="cert-card">
-                  <img
-                    src={cert.src}
-                    alt={cert.title}
-                    width="1800"
-                    height="1200"
-                    className="cert-card__img"
-                    onClick={() =>
-                      setPreview({ src: cert.src, caption: cert.title })
-                    }
-                  />
-                  <div className="cert-card__meta">
-                    <h3>{cert.title}</h3>
-                    <p>{cert.issuer}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-
-            <div className="cert-strip">
-              <strong>{t.slide7.extraLabel}</strong>
-              {t.slide7.extras.map((ex) => (
-                <span key={ex} className="tag">
-                  {ex}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <SlideFoot
-            left="AWS + Microsoft Azure + Komdigi DTS"
-            right="Click any certificate on web to enlarge"
-          />
-        </section>
-
-        {/* SLIDE 8: ORGANIZATION & EDUCATION */}
-        <section
-          id="slide-8"
-          data-slide-num="8"
-          className="slide slide--content"
-        >
-          <SlideFolio
-            section={t.slide8.section}
-            context={t.slide8.context}
-            page="08"
-          />
-
-          <div className="slide-body">
-            <div className="slide-head">
-              <div>
-                <h2 className="slide-title">{t.slide8.title}</h2>
-                <p className="slide-sub">{t.slide8.sub}</p>
-              </div>
-              <div className="org-logos">
-                <img
-                  src="./assets/org/unesa.png"
-                  alt="Logo Universitas Negeri Surabaya"
-                  width="2363"
-                  height="2363"
-                  className="org-logo"
-                />
-                <img
-                  src="./assets/org/himasada.png"
-                  alt="Logo HIMASADA UNESA"
-                  width="4500"
-                  height="4500"
-                  className="org-logo"
-                />
-              </div>
-            </div>
-
-            <div className="org-grid">
-              <div className="panel">
-                <div>
-                  <h3>{t.slide8.edu.program}</h3>
-                  <p className="slide-sub">{t.slide8.edu.campus}</p>
-                  <p className="slide-sub">{t.slide8.edu.courses}</p>
-                </div>
-
-                <hr
-                  style={{
-                    border: "none",
-                    borderTop: "var(--rule-hair) solid var(--color-rule)",
-                    margin: "var(--space-xs) 0",
-                  }}
-                />
-
-                <div>
-                  <h3>{t.slide8.org.role}</h3>
-                  <p className="slide-sub">{t.slide8.org.period}</p>
-                  <ul
-                    className="bullet-list"
-                    style={{ marginTop: "var(--space-xs)" }}
-                  >
-                    {t.slide8.org.bullets.map((b) => (
-                      <li key={b}>{b}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <figure className="doc-photo-box">
-                <img
-                  src={t.slide8.certPhoto.src}
-                  alt={t.slide8.certPhoto.caption}
-                  width="1872"
-                  height="1324"
-                  style={{ flex: 1, aspectRatio: "auto" }}
-                  onClick={() => setPreview(t.slide8.certPhoto)}
-                />
-                <figcaption className="doc-photo-box__cap">
-                  {t.slide8.certPhoto.caption}
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-
-          <SlideFoot
-            left="S1 Sains Data FMIPA UNESA"
-            right="HIMASADA SENOR & SADAFEST 2025"
-          />
-        </section>
-
-        {/* SLIDE 9: TECHNICAL SHOWCASE (4 LIVE APPS + EXTRA REPOS) */}
+        {/* SLIDE 09: TECHNICAL SHOWCASE (Dark Banner + 2x2 Grid) */}
         <section
           id="slide-9"
           data-slide-num="9"
-          className="slide slide--content"
+          className="slide slide--content slide--banner"
         >
-          <SlideFolio
-            section={t.slide9.section}
-            context={t.slide9.context}
-            page="09"
-          />
-
-          <div className="slide-body">
+          <div className="slide-banner">
+            <SlideFolio
+              section={t.slide9.section}
+              context={t.slide9.context}
+              page="09"
+            />
             <div className="slide-head">
               <div>
                 <h2 className="slide-title">{t.slide9.title}</h2>
                 <p className="slide-sub">{t.slide9.sub}</p>
               </div>
             </div>
+          </div>
 
+          <div className="slide-banner__inner">
             <div className="showcase-grid">
               {t.slide9.cards.map((card) => (
                 <article key={card.title} className="mini-project">
@@ -947,36 +962,165 @@ function App() {
                 </a>
               ))}
             </div>
-          </div>
 
-          <SlideFoot
-            left="Semester 4 & 5 Deployed Dashboards"
-            right="github.com/Rizki0907"
-          />
+            <SlideFoot
+              left="Semester 4 & 5 Deployed Systems"
+              right="github.com/Rizki0907"
+            />
+          </div>
         </section>
 
-        {/* SLIDE 10: OUTRO / CONTACT & QR CODES */}
+        {/* SLIDE 10: HONORS & TROPHY DOCUMENTATION (Split Dark/Light) */}
         <section
           id="slide-10"
           data-slide-num="10"
+          className="slide slide--content slide--split"
+        >
+          <div className="split-shell">
+            <aside className="anchor-col">
+              <SlideFolio
+                section={t.slide10.section}
+                context="2026 Ledger"
+                page="10"
+              />
+
+              <div className="slide-body" style={{ justifyContent: "space-between" }}>
+                <div>
+                  <h2 className="slide-title">{t.slide10.title}</h2>
+                  <div className="title-rule" />
+                </div>
+
+                <table className="honors-table">
+                  <thead>
+                    <tr>
+                      <th>Competition</th>
+                      <th>System</th>
+                      <th style={{ textAlign: "right" }}>Result</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {t.slide10.honorsRows.map((row) => (
+                      <tr key={row.event}>
+                        <td>{row.event}</td>
+                        <td>{row.project}</td>
+                        <td className="num">{row.result}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <SlideFoot left="8 National Milestones" right="GPA 3.89 / 4.00" />
+            </aside>
+
+            <div className="content-col">
+              <div className="trophy-mosaic">
+                {t.slide10.photos.map((photo, idx) => (
+                  <figure
+                    key={photo.src}
+                    className={
+                      idx === 2 ? "photo-tile photo-tile--contain" : "photo-tile"
+                    }
+                  >
+                    <img
+                      src={photo.src}
+                      alt={photo.caption}
+                      width="1280"
+                      height="960"
+                      onClick={() => setPreview(photo)}
+                    />
+                    <figcaption>{photo.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SLIDE 11: VERIFIED CERTIFICATIONS (Dark Banner + 3x2 A4 Gallery) */}
+        <section
+          id="slide-11"
+          data-slide-num="11"
+          className="slide slide--content slide--banner"
+        >
+          <div className="slide-banner">
+            <SlideFolio
+              section={t.slide11.section}
+              context={t.slide11.context}
+              page="11"
+            />
+            <div className="slide-head">
+              <div>
+                <h2 className="slide-title">{t.slide11.title}</h2>
+                <p className="slide-sub">{t.slide11.sub}</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="slide-banner__inner">
+            <div className="cert-grid">
+              {t.slide11.certs.map((cert) => (
+                <article key={cert.title} className="cert-card">
+                  <img
+                    src={cert.src}
+                    alt={cert.title}
+                    width="1800"
+                    height="1272"
+                    className="cert-card__img"
+                    onClick={() =>
+                      setPreview({ src: cert.src, caption: cert.title })
+                    }
+                  />
+                  <div className="cert-card__meta">
+                    <h3>{cert.title}</h3>
+                    <p>{cert.issuer}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div className="cert-strip">
+              <strong>{t.slide11.extraLabel}</strong>
+              {t.slide11.extras.map((ex) => (
+                <span key={ex} className="tag">
+                  {ex}
+                </span>
+              ))}
+            </div>
+
+            <SlideFoot
+              left="AWS + Microsoft Azure + Komdigi DTS"
+              right="Click any certificate on web to inspect"
+            />
+          </div>
+        </section>
+
+        {/* SLIDE 12: OUTRO / CONTACT & QR CODES */}
+        <section
+          id="slide-12"
+          data-slide-num="12"
           className="slide slide--dark"
         >
+          <span className="slide-watermark" aria-hidden="true">12</span>
           <SlideFolio
-            section={t.slide10.section}
-            context={t.slide10.context}
-            page="10"
+            section={t.slide12.section}
+            context={t.slide12.context}
+            page="12"
           />
 
           <div className="slide-body">
             <div className="outro-grid">
               <div className="cover-copy">
-                <h2 className="cover-title" style={{ fontSize: "var(--text-display-s)" }}>
-                  {t.slide10.title}
-                </h2>
-                <p className="cover-bio">{t.slide10.desc}</p>
+                <div>
+                  <h2 className="cover-title" style={{ fontSize: "var(--text-display-s)" }}>
+                    {t.slide12.title}
+                  </h2>
+                  <div className="title-rule" />
+                </div>
+                <p className="cover-bio">{t.slide12.desc}</p>
 
                 <div className="contact-list">
-                  {t.slide10.contacts.map((c) => {
+                  {t.slide12.contacts.map((c) => {
                     const Icon = CONTACT_ICONS[c.id];
                     return (
                       <a
@@ -1009,7 +1153,7 @@ function App() {
               </div>
 
               <div className="qr-grid">
-                {t.slide10.qrs.map((qr) => (
+                {t.slide12.qrs.map((qr) => (
                   <div key={qr.title} className="qr-card">
                     <div className="qr-box">
                       <QrCode
