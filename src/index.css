@@ -1,13 +1,13 @@
-/* Hallmark · shape: executive-slide-deck · genre: atmospheric · theme: custom · job: hire · idea: "A 12-slide 16:9 presentation portfolio with architectural color-blocking, real telemetry screenshots, and verified stage/trophy documentation that prints identically via Ctrl+P." · vibe: "deep maritime slate, mineral paper, architectural depth"
- * paper: oklch(97.2% 0.007 212) · accent: oklch(47% 0.135 174) · display: Clash Grotesk · body: IBM Plex Sans · hero: Full-bleed dark maritime slate cover with cutout portrait, capability matrix, and architectural grid · nav: floating deck toolbar hidden in print · footer: slide folio and scannable QR outro · imagery: real project captures, certificates, and field photos · signature: 12-slide 16:9 presentation deck with alternating split dark/light geometry and clean Ctrl+P PDF export
+/* Hallmark · shape: executive-slide-deck · genre: atmospheric · theme: custom · job: hire · idea: "An 11-slide 16:9 executive portfolio with distinct dark/light spatial layouts, architectural framing, and a layered credential gallery that prints identically via Ctrl+P." · vibe: "deep maritime slate, mineral paper, layered studio gallery"
+ * paper: oklch(97.4% 0.006 212) · accent: oklch(46% 0.135 174) · display: Clash Grotesk · body: IBM Plex Sans · hero: Full-bleed dark maritime slate cover with UNESA identity, orbital portrait stage, and key impact metrics · nav: floating deck toolbar hidden in print · footer: slide folio and scannable QR outro · imagery: real project captures, certificates, and field photos · signature: 11-slide 16:9 deck with zero-clipping responsive screens and layered certificate wall
  * axes: light/grotesk-sans/chromatic-teal · posture: committed · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, 12-slide gallery carries rich visual documentation; balanced whitespace and matched aspect-ratio frames prevent crowding */
-/* Hallmark · waive 59 · presentation slides are fixed 16:9 canvases separated by explicit deck rhythm · slides stand apart as framed 16:9 presentation sheets on screen and separate pages in print */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, 11-slide visual gallery uses rich photography; screen widths below 1340px unlock natural vertical height while 1340px+ and print hold exact 16:9 */
+/* Hallmark · waive 59 · presentation slides are discrete 16:9 canvases separated by stage rhythm · slides read as standalone presentation boards on screen and separate landscape pages in print */
 /* Hallmark · answered F3 · headings set text-wrap: balance in base.css across all slide titles */
 /* Hallmark · answered F4 · primary filled button appears once on the cover slide and once in the floating web toolbar */
-/* Hallmark · answered F7 · deck uses consistent panel and figure framing across slides */
-/* Hallmark · answered F15 · slide padding, header chrome, and footer rails stay uniform across all twelve slides */
-/* Hallmark · answered F20 · certificate 3x2 grid and project 2x2 grid have full balanced rows */
+/* Hallmark · answered F7 · deck uses consistent surface-card and photo-tile framing across slides */
+/* Hallmark · answered F15 · slide padding, header chrome, and footer rails stay uniform across all eleven slides */
+/* Hallmark · answered F20 · tool grid, certificate grid, and documentation grids maintain balanced full rows */
 
 @import "./tokens.css";
 @import "./base.css" layer(base);
@@ -34,10 +34,10 @@
 /* Floating Web Toolbar (hidden on Ctrl+P print) */
 .deck-toolbar {
   position: sticky;
-  top: var(--space-sm);
+  top: var(--space-xs);
   z-index: var(--z-sticky-nav);
   max-width: var(--container);
-  margin: var(--space-sm) auto 0;
+  margin: var(--space-xs) auto 0;
   padding-inline: var(--gutter);
 }
 
@@ -158,16 +158,17 @@
 .deck-stage {
   max-width: var(--container);
   margin: 0 auto;
-  padding: var(--space-lg) var(--gutter) var(--space-2xl);
+  padding: var(--space-md) var(--gutter) var(--space-2xl);
   display: flex;
   flex-direction: column;
   gap: var(--space-xl);
 }
 
-/* Core 16:9 Slide Canvas with Subtle Architectural Grid */
+/* Core Slide Container: Never clips on laptop screens < 1340px; exact 16:9 on >= 1340px and print */
 .slide {
   position: relative;
   width: 100%;
+  min-height: 700px;
   background: var(--color-paper);
   color: var(--color-ink);
   border-radius: var(--radius-card);
@@ -180,23 +181,23 @@
   isolation: isolate;
 }
 
-@media (min-width: 64rem) {
+@media screen and (min-width: 1320px) {
   .slide {
     aspect-ratio: 16 / 9;
     overflow: hidden;
   }
 }
 
-/* Architectural Background Patterns (Atmospheric Depth, Zero Blobs/Clutter) */
+/* Architectural Background Textures */
 .slide--dark {
   background-color: var(--color-dark-paper);
   color: var(--color-dark-ink);
   background-image:
     radial-gradient(circle at 86% 18%, var(--color-bloom-teal), transparent 34%),
-    radial-gradient(circle at 12% 88%, var(--color-bloom-amber), transparent 30%),
+    radial-gradient(circle at 10% 88%, var(--color-bloom-amber), transparent 30%),
     linear-gradient(to right, var(--color-grid-line-dark) 1px, transparent 1px),
     linear-gradient(to bottom, var(--color-grid-line-dark) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
 }
 
 .slide--tinted {
@@ -205,7 +206,7 @@
   background-image:
     linear-gradient(to right, var(--color-grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--color-grid-line) 1px, transparent 1px);
-  background-size: 48px 48px;
+  background-size: 44px 44px;
 }
 
 [data-deck-mode="dark"] .slide--tinted {
@@ -214,21 +215,21 @@
   background-image:
     linear-gradient(to right, var(--color-grid-line-dark) 1px, transparent 1px),
     linear-gradient(to bottom, var(--color-grid-line-dark) 1px, transparent 1px);
-  background-size: 48px 48px;
+  background-size: 44px 44px;
 }
 
-.slide--split {
+.slide--split,
+.slide--banner {
   padding: 0;
   gap: 0;
 }
 
-/* Giant Watermark Slide Numeral (Decorative Typographic Scale) */
 .slide-watermark {
   position: absolute;
   right: var(--space-lg);
-  top: var(--space-lg);
+  top: var(--space-md);
   font-family: var(--font-display);
-  font-size: 7.5rem;
+  font-size: 7rem;
   font-weight: 700;
   line-height: 0.85;
   color: var(--color-watermark);
@@ -242,7 +243,7 @@
   color: var(--color-watermark-dark);
 }
 
-/* Running Chrome Header & Footer inside Slides */
+/* Running Slide Chrome */
 .slide-folio {
   position: relative;
   z-index: var(--z-raised);
@@ -307,13 +308,12 @@
   flex-shrink: 0;
 }
 
-/* Split Architectural Slide Layout (Dark Left Anchor + Light Main Canvas) */
+/* Split Shell & Banner Layout */
 .split-shell {
   display: grid;
-  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
   flex: 1 1 auto;
   min-height: 0;
-  height: 100%;
 }
 
 .anchor-col {
@@ -324,7 +324,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: var(--space-md);
+  gap: var(--space-sm);
   min-width: 0;
   min-height: 0;
 }
@@ -340,15 +340,9 @@
   background: var(--color-paper);
 }
 
-/* Top Dark Header Banner Layout (for Showcase & Certificates) */
-.slide--banner {
-  padding: 0;
-  gap: 0;
-}
-
 .slide-banner {
   background: var(--color-dark-paper);
-  background-image: radial-gradient(circle at 92% 20%, var(--color-bloom-teal), transparent 40%);
+  background-image: radial-gradient(circle at 92% 20%, var(--color-bloom-teal), transparent 42%);
   color: var(--color-dark-ink);
   padding: var(--space-md) var(--space-xl);
   display: flex;
@@ -367,7 +361,7 @@
   gap: var(--space-sm);
 }
 
-/* Typography & Accent Rules */
+/* Headings & Rules */
 .slide-head {
   display: flex;
   align-items: flex-end;
@@ -398,7 +392,7 @@
   margin-top: var(--space-2xs);
 }
 
-/* Buttons & Links */
+/* Buttons & Chips */
 .btn-primary,
 .btn-secondary {
   display: inline-flex;
@@ -455,7 +449,6 @@
   border-color: var(--color-accent);
 }
 
-/* Tags & Badges (Sentence Case, Untracked) */
 .tag {
   display: inline-flex;
   align-items: center;
@@ -481,7 +474,7 @@
   color: var(--color-award);
 }
 
-/* Clean Single-Layer Surfaces (shadow OR border, never nested cards) */
+/* Single-Layer Cards */
 .surface-card {
   background: var(--color-paper-3);
   border-radius: var(--radius-card);
@@ -501,10 +494,10 @@
   min-width: 0;
 }
 
-/* Slide 01: Cover */
+/* Slide 01: Cover with Orbital Portrait Backdrop & UNESA Mark */
 .cover-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.92fr);
   gap: var(--space-xl);
   align-items: center;
   flex: 1 1 auto;
@@ -516,6 +509,19 @@
   flex-direction: column;
   gap: var(--space-md);
   min-width: 0;
+}
+
+.cover-campus-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.campus-emblem {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .cover-kicker {
@@ -581,7 +587,7 @@
   align-items: center;
   justify-content: flex-end;
   height: 100%;
-  max-height: 505px;
+  max-height: 500px;
   min-height: 0;
 }
 
@@ -594,17 +600,36 @@
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  border-radius: 180px 180px var(--radius-card) var(--radius-card);
+  border-radius: 195px 195px var(--radius-card) var(--radius-card);
   background: linear-gradient(180deg, var(--color-dark-paper-3), var(--color-dark-paper-2));
   border: var(--rule-hair) solid var(--color-dark-rule);
   overflow: hidden;
   padding: var(--space-md) var(--space-md) 0;
 }
 
+.orbital-ring {
+  position: absolute;
+  top: 24px;
+  width: 310px;
+  height: 310px;
+  border-radius: var(--radius-pill);
+  border: 1px dashed var(--color-ring-dark);
+  pointer-events: none;
+}
+
+.orbital-ring--inner {
+  top: 56px;
+  width: 246px;
+  height: 246px;
+  border: 1px solid var(--color-ring-amber);
+}
+
 .cover-portrait-arch img {
+  position: relative;
+  z-index: var(--z-raised);
   width: 100%;
   max-width: 330px;
-  max-height: 410px;
+  max-height: 405px;
   object-fit: contain;
   object-position: bottom center;
 }
@@ -624,43 +649,118 @@
   color: var(--color-ink-2);
 }
 
-/* Slide 02: About & Capabilities (Split Shell) */
-.pillar-stack {
+/* Slide 02: About & Technical Stack (Bento Executive Layout) */
+.about-bento {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: var(--space-lg);
+  flex: 1 1 auto;
+  min-height: 0;
+  align-items: stretch;
+}
+
+.about-profile-card {
+  background: var(--color-dark-paper);
+  color: var(--color-dark-ink);
+  border-radius: var(--radius-card);
+  padding: var(--space-md);
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: var(--space-sm);
+  min-height: 0;
 }
 
-.pillar-row {
+.about-photo-wrap {
+  width: 100%;
+  max-height: 235px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--color-dark-paper-2);
+}
+
+.about-photo-wrap img {
+  width: 100%;
+  height: 235px;
+  object-fit: cover;
+  object-position: center 58%;
+  cursor: pointer;
+}
+
+.about-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: 0;
+}
+
+.pillar-cards-row {
   display: grid;
-  grid-template-columns: 36px minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-sm);
-  align-items: start;
-  padding-bottom: var(--space-sm);
-  border-bottom: var(--rule-hair) solid var(--color-rule);
 }
 
-.pillar-row:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
+.pillar-tile {
+  background: var(--color-paper-3);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-elevated);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
 }
 
 .pillar-num {
   font-family: var(--font-mono);
-  font-size: var(--text-sm);
+  font-size: var(--text-md);
   font-weight: 500;
   color: var(--color-accent);
 }
 
-.pillar-row h3 {
-  font-size: var(--text-md);
+.pillar-tile h3 {
+  font-size: var(--text-sm);
   font-weight: 700;
-  margin-bottom: var(--space-3xs);
+  line-height: 1.25;
 }
 
-.pillar-row p {
+.pillar-tile p {
   font-size: var(--text-xs);
   color: var(--color-ink-2);
+  line-height: 1.42;
+}
+
+.tools-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-xs);
+}
+
+.tool-tile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-paper-3);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-elevated);
+  min-width: 0;
+}
+
+.tool-tile img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.tool-tile span {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .tools-matrix {
@@ -669,30 +769,86 @@
   gap: var(--space-xs);
 }
 
-/* Slide 03: Education & HIMASADA */
-.edu-org-grid {
+/* Slide 03: Academic Profile */
+.acad-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
   gap: var(--space-lg);
   flex: 1 1 auto;
   min-height: 0;
   align-items: stretch;
 }
 
-.org-logos {
+.acad-portrait-card {
+  background: var(--color-paper-3);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-elevated);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: 0;
+}
+
+.acad-portrait-frame {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 310px;
+  border-radius: var(--radius-sm);
+  background: var(--color-paper-2);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  padding-top: var(--space-sm);
+}
+
+.acad-portrait-frame img {
+  max-height: 295px;
+  width: auto;
+  object-fit: contain;
+}
+
+.gpa-banner {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  background: var(--color-dark-paper);
+  color: var(--color-dark-ink);
+  border-radius: var(--radius-sm);
+}
+
+.gpa-banner__val {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--color-dark-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.course-clusters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-sm);
 }
 
-.org-logo {
-  width: 48px;
-  height: 48px;
-  object-fit: contain;
-  background: var(--color-paper-3);
-  border-radius: var(--radius-sm);
-  padding: var(--space-2xs);
-  box-shadow: var(--shadow-elevated);
+.acad-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+/* Slide 04: Organization & Leadership */
+.org-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: var(--space-lg);
+  flex: 1 1 auto;
+  min-height: 0;
+  align-items: stretch;
 }
 
 .himasada-mosaic {
@@ -700,7 +856,13 @@
   grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
   gap: var(--space-sm);
   min-height: 0;
-  height: 100%;
+}
+
+.photo-col-right {
+  display: grid;
+  grid-template-rows: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: var(--space-sm);
+  min-height: 0;
 }
 
 .photo-tile {
@@ -719,8 +881,14 @@
   flex: 1 1 auto;
   min-height: 0;
   object-fit: cover;
-  object-position: center 15%;
+  object-position: center 20%;
   cursor: pointer;
+}
+
+.photo-tile--contain img {
+  object-fit: contain;
+  object-position: center;
+  background: var(--color-paper-2);
 }
 
 .photo-tile figcaption {
@@ -731,112 +899,24 @@
   border-top: var(--rule-hair) solid var(--color-rule);
 }
 
-.photo-col-right {
-  display: grid;
-  grid-template-rows: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: var(--space-sm);
-  min-height: 0;
+.org-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  background: var(--color-paper-3);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2xs);
+  box-shadow: var(--shadow-elevated);
 }
 
-/* Slide 04: DKP Internship */
+/* Slide 05: Internship + SAMUDERA */
 .intern-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
   gap: var(--space-lg);
   flex: 1 1 auto;
   min-height: 0;
   align-items: stretch;
-}
-
-.milestone-list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-sm);
-  padding-block: var(--space-sm);
-  border-top: var(--rule-hair) solid var(--color-rule);
-  border-bottom: var(--rule-hair) solid var(--color-rule);
-}
-
-.milestone-item__date {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--color-accent);
-  font-weight: 500;
-}
-
-.milestone-list h3 {
-  font-size: var(--text-sm);
-  font-weight: 700;
-  margin-block: var(--space-3xs);
-}
-
-.milestone-list p {
-  font-size: var(--text-xs);
-  color: var(--color-ink-2);
-  line-height: 1.4;
-}
-
-.bullet-list {
-  margin: 0;
-  padding-left: var(--space-md);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-  font-size: var(--text-sm);
-  color: var(--color-ink-2);
-}
-
-.photo-stack {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--space-sm);
-  min-height: 0;
-}
-
-.photo-stack img {
-  max-height: 205px;
-}
-
-/* Slide 05: SAMUDERA Spotlight */
-.spotlight-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-  gap: var(--space-lg);
-  flex: 1 1 auto;
-  min-height: 0;
-  align-items: stretch;
-}
-
-.screen-frame {
-  margin: 0;
-  border-radius: var(--radius-card);
-  overflow: hidden;
-  background: var(--color-paper-3);
-  box-shadow: var(--shadow-elevated);
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-
-.screen-frame img {
-  width: 100%;
-  flex: 1 1 auto;
-  min-height: 0;
-  max-height: 360px;
-  object-fit: cover;
-  object-position: top center;
-  cursor: pointer;
-}
-
-.screen-frame figcaption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm);
-  padding: var(--space-xs) var(--space-sm);
-  font-size: var(--text-xs);
-  color: var(--color-muted);
-  border-top: var(--rule-hair) solid var(--color-rule);
 }
 
 .stat-row {
@@ -864,33 +944,14 @@
   color: var(--color-ink-2);
 }
 
-.workflow-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-xs) var(--space-md);
-  padding-block: var(--space-xs);
-  border-top: var(--rule-hair) solid var(--color-rule);
-  border-bottom: var(--rule-hair) solid var(--color-rule);
-}
-
-.workflow-step {
+.bullet-list {
+  margin: 0;
+  padding-left: var(--space-md);
   display: flex;
-  gap: var(--space-xs);
-  align-items: flex-start;
-}
-
-.workflow-step__num {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  font-weight: 500;
-  color: var(--color-accent);
-  padding-top: var(--space-3xs);
-}
-
-.workflow-step p {
-  font-size: var(--text-xs);
+  flex-direction: column;
+  gap: var(--space-2xs);
+  font-size: var(--text-sm);
   color: var(--color-ink-2);
-  line-height: 1.4;
 }
 
 .inline-qr {
@@ -902,49 +963,53 @@
   border-radius: var(--radius-sm);
 }
 
-/* Slide 06: Freelance & Teaching */
-.freelance-grid {
+.photo-stack {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-sm);
+  min-height: 0;
+}
+
+.photo-stack img {
+  max-height: 225px;
+}
+
+/* Slide 06: Freelance & Teaching (Balanced Heights, Zero Clipping) */
+.two-col-equal {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-lg);
   flex: 1 1 auto;
   min-height: 0;
   align-items: stretch;
 }
 
-.freelance-shot {
-  margin: 0;
-  border-radius: var(--radius-card);
+.exp-visual-box {
+  width: 100%;
+  height: 195px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
-  background: var(--color-paper-3);
-  box-shadow: var(--shadow-elevated);
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
+  background: var(--color-paper-2);
 }
 
-.freelance-shot img {
+.exp-visual-box img {
   width: 100%;
-  aspect-ratio: 16 / 9;
-  max-height: 315px;
+  height: 100%;
   object-fit: cover;
-  object-position: top center;
+  object-position: center 45%;
   cursor: pointer;
 }
 
-.freelance-shot figcaption {
-  padding: var(--space-sm) var(--space-md);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-  border-top: var(--rule-hair) solid var(--color-rule);
+.exp-visual-box--contain img {
+  object-fit: contain;
+  object-position: center;
 }
 
 .metric-pair {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-sm);
-  padding-block: var(--space-sm);
+  padding-block: var(--space-xs);
   border-top: var(--rule-hair) solid var(--color-rule);
   border-bottom: var(--rule-hair) solid var(--color-rule);
 }
@@ -962,29 +1027,20 @@
   color: var(--color-muted);
 }
 
-/* Slide 07: MUARA Case Study (Split Shell) */
+/* Slide 07: IKMS Competition Spotlight */
 .muara-visuals {
   display: grid;
-  grid-template-rows: minmax(0, 1.3fr) minmax(0, 0.85fr);
+  grid-template-rows: minmax(0, 1.15fr) minmax(0, 0.95fr);
   gap: var(--space-sm);
   flex: 1 1 auto;
   min-height: 0;
 }
 
 .muara-visuals img {
-  max-height: 280px;
+  max-height: 255px;
 }
 
-/* Slide 08: ChargeIQ & TRACE */
-.two-col-equal {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-lg);
-  flex: 1 1 auto;
-  min-height: 0;
-  align-items: stretch;
-}
-
+/* Slide 08: ISFEST & GEMASTIK Flagships */
 .flagship-card {
   background: var(--color-paper-3);
   border-radius: var(--radius-card);
@@ -1012,7 +1068,7 @@
 
 .flagship-card__media {
   width: 100%;
-  max-height: 200px;
+  max-height: 195px;
   aspect-ratio: 16 / 8.5;
   object-fit: cover;
   object-position: top center;
@@ -1038,75 +1094,7 @@
   border-top: var(--rule-hair) solid var(--color-rule);
 }
 
-/* Slide 09: Technical Showcase 2x2 */
-.showcase-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-md);
-  flex: 1 1 auto;
-  min-height: 0;
-}
-
-.mini-project {
-  background: var(--color-paper-3);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-elevated);
-  padding: var(--space-sm);
-  display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: var(--space-sm);
-  align-items: center;
-  min-width: 0;
-}
-
-.mini-project img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  max-height: 155px;
-  object-fit: cover;
-  object-position: top center;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-}
-
-.mini-project__info {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2xs);
-  min-width: 0;
-}
-
-.mini-project__info h3 {
-  font-size: var(--text-md);
-  font-weight: 700;
-}
-
-.mini-project__info p {
-  font-size: var(--text-xs);
-  color: var(--color-ink-2);
-  line-height: 1.4;
-}
-
-.mini-project__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs);
-  margin-top: var(--space-2xs);
-}
-
-.other-projects-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-sm);
-  padding: var(--space-xs) var(--space-sm);
-  background: var(--color-paper-2);
-  border-radius: var(--radius-sm);
-  font-size: var(--text-xs);
-  color: var(--color-ink-2);
-}
-
-/* Slide 10: Honors & Trophy Documentation (Split Shell) */
+/* Slide 09: National Honors & Finalist Documentation (3x2 Balanced Visual Grid) */
 .honors-table {
   width: 100%;
   border-collapse: collapse;
@@ -1115,14 +1103,14 @@
 
 .honors-table th {
   text-align: left;
-  padding: var(--space-2xs) var(--space-xs);
+  padding: var(--space-2xs) var(--space-2xs);
   border-bottom: var(--rule-hair) solid var(--color-rule);
   color: var(--color-muted);
   font-weight: 600;
 }
 
 .honors-table td {
-  padding: var(--space-xs) var(--space-xs);
+  padding: var(--space-xs) var(--space-2xs);
   border-bottom: var(--rule-hair) solid var(--color-rule);
   color: var(--color-ink-2);
   vertical-align: top;
@@ -1140,31 +1128,34 @@
   font-weight: 500;
 }
 
-.trophy-mosaic {
+.finalist-grid-6 {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--space-sm);
   flex: 1 1 auto;
   min-height: 0;
 }
 
-.trophy-mosaic img {
-  object-position: center 20%;
+.finalist-grid-6 .photo-tile img {
+  object-position: center 25%;
 }
 
-.photo-tile--contain img {
-  object-fit: contain;
-  object-position: center;
-  background: var(--color-paper-2);
-}
-
-/* Slide 11: Certifications 3x2 (Matched A4 1.414:1 Frames) */
-.cert-grid {
+/* Slide 10: Industry Certifications & Layered Overlapping Trophy Certs Wall */
+.certs-split {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-sm);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: var(--space-lg);
   flex: 1 1 auto;
+  min-height: 0;
+  align-items: stretch;
+}
+
+.cert-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-sm);
   min-height: 0;
 }
 
@@ -1183,7 +1174,7 @@
   width: 100%;
   flex: 1 1 auto;
   min-height: 0;
-  max-height: 148px;
+  max-height: 142px;
   object-fit: contain;
   object-position: center;
   background: var(--color-paper-2);
@@ -1200,7 +1191,7 @@
 }
 
 .cert-card__meta h3 {
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
   font-weight: 700;
   line-height: 1.25;
 }
@@ -1210,19 +1201,61 @@
   color: var(--color-muted);
 }
 
-.cert-strip {
+/* Layered Overlapping Certificate Gallery Wall */
+.cert-wall {
+  position: relative;
+  border-radius: var(--radius-card);
+  background: var(--color-dark-paper);
+  background-image:
+    radial-gradient(circle at 75% 25%, var(--color-bloom-teal), transparent 45%),
+    linear-gradient(to right, var(--color-grid-line-dark) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-grid-line-dark) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
+  color: var(--color-dark-ink);
+  padding: var(--space-md);
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-xs);
-  padding: var(--space-xs) var(--space-sm);
-  background: var(--color-paper-2);
-  border-radius: var(--radius-sm);
-  font-size: var(--text-xs);
-  color: var(--color-ink-2);
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+  overflow: hidden;
 }
 
-/* Slide 12: Outro */
+.cert-collage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 360px;
+}
+
+.collage-shot {
+  position: absolute;
+  width: 48%;
+  aspect-ratio: 1.414 / 1;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--color-paper-3);
+  box-shadow: var(--shadow-stack);
+  cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease-out);
+}
+
+.collage-shot:hover {
+  z-index: 20 !important;
+  transform: scale(1.04) rotate(0deg) !important;
+}
+
+.collage-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.collage-shot--1 { top: 1%; left: 2%; transform: rotate(-3deg); z-index: 2; }
+.collage-shot--2 { top: 4%; right: 2%; transform: rotate(2.5deg); z-index: 3; }
+.collage-shot--3 { top: 30%; left: 27%; transform: rotate(-1deg); z-index: 6; width: 46%; }
+.collage-shot--4 { bottom: 2%; left: 2%; transform: rotate(2deg); z-index: 4; }
+.collage-shot--5 { bottom: 2%; right: 2%; transform: rotate(-2.5deg); z-index: 5; }
+
+/* Slide 11: Outro */
 .outro-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
@@ -1230,6 +1263,23 @@
   align-items: center;
   flex: 1 1 auto;
   min-height: 0;
+}
+
+.outro-avatar-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.outro-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: var(--radius-pill);
+  object-fit: cover;
+  object-position: center 15%;
+  background: var(--color-dark-paper-3);
+  border: 2px solid var(--color-accent);
+  flex-shrink: 0;
 }
 
 .contact-list {
@@ -1348,23 +1398,24 @@
 /* Responsive (Screen <= 64rem ONLY, never affects Ctrl+P Print) */
 @media screen and (max-width: 64rem) {
   .cover-grid,
-  .split-shell,
-  .edu-org-grid,
+  .about-bento,
+  .pillar-cards-row,
+  .tools-icon-grid,
+  .acad-grid,
+  .course-clusters,
+  .acad-projects-grid,
+  .org-layout,
   .himasada-mosaic,
   .intern-grid,
-  .spotlight-grid,
-  .freelance-grid,
   .two-col-equal,
-  .showcase-grid,
-  .cert-grid,
-  .mini-project,
+  .split-shell,
+  .finalist-grid-6,
+  .certs-split,
+  .cert-grid-4,
   .contact-list,
   .cover-stats,
-  .milestone-list,
-  .workflow-list,
   .stat-row,
   .metric-pair,
-  .trophy-mosaic,
   .flagship-card__metrics,
   .outro-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1384,8 +1435,22 @@
     grid-template-rows: auto auto;
   }
 
-  .slide-watermark {
+  .slide-watermark,
+  .orbital-ring {
     display: none;
+  }
+
+  .cert-collage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xs);
+    min-height: 0;
+  }
+
+  .collage-shot {
+    position: static;
+    width: 100%;
+    transform: none !important;
   }
 }
 
@@ -1427,6 +1492,7 @@
   .slide {
     width: 13.333in;
     height: 7.5in;
+    min-height: 0;
     aspect-ratio: auto;
     border: none;
     border-radius: 0;
