@@ -1,16 +1,16 @@
 *, *::before, *::after { box-sizing: border-box; }
 html, body { overflow-x: clip; margin: 0; padding: 0; }
-html { scrollbar-color: var(--color-dark-muted) var(--color-stage); scroll-padding-top: var(--space-2xl); }
+html { scrollbar-color: var(--color-muted) var(--color-stage); scroll-padding-top: var(--space-2xl); }
 body {
   background: var(--color-stage);
-  color: var(--color-dark-ink);
+  color: var(--color-ink);
   font-family: var(--font-body);
   font-size: var(--text-md);
-  line-height: 1.5;
+  line-height: 1.48;
   -webkit-font-smoothing: antialiased;
   caret-color: var(--color-accent);
 }
-::selection { background: color-mix(in oklab, var(--color-accent) 26%, transparent); color: var(--color-ink); }
+::selection { background: color-mix(in oklab, var(--color-accent) 20%, transparent); color: var(--color-ink); }
 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
 h1, h2, h3, h4 {
