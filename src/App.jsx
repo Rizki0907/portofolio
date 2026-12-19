@@ -629,7 +629,7 @@ export function App() {
         {/* 09 Certificates */}
         <Slide idx={8} variant="v2" title={s9.title} context={s9.context}>
           <div className="slide__body">
-            <CertPile top={0} label={s9.licTitle} plus="+7" note={s9.licNote} group={CERT_PILES.licenses} caps={s9.caps} onZoom={setLightbox} />
+            <CertPile top={0} label={s9.licTitle} plus="+11" note={s9.licNote} group={CERT_PILES.licenses} caps={s9.caps} onZoom={setLightbox} />
             <CertPile top={292} label={s9.conTitle} plus="+7" note={s9.conNote} group={CERT_PILES.contests} caps={s9.caps} onZoom={setLightbox} />
           </div>
         </Slide>

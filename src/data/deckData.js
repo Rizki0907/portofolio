@@ -292,7 +292,7 @@ export const DECK_CONTENT = {
       title: "Sertifikat dan lisensi",
       context: "Cloud, AI, dan kompetisi",
       licTitle: "Lisensi dan kursus",
-      licNote: "4 sertifikasi utama, ditambah 7 kursus lain di tumpukan belakang",
+      licNote: "4 sertifikasi utama, ditambah 11 kursus lain di tumpukan belakang",
       conTitle: "Kompetisi",
       conNote: "4 penghargaan teratas, ditambah 7 sertifikat lomba lain di tumpukan belakang",
       caps: {
@@ -535,7 +535,7 @@ export const DECK_CONTENT = {
       title: "Certificates and licenses",
       context: "Cloud, AI, and competitions",
       licTitle: "Licenses and courses",
-      licNote: "4 headline credentials, with 7 more courses piled behind",
+      licNote: "4 headline credentials, with 11 more courses piled behind",
       conTitle: "Competitions",
       conNote: "4 top awards, with 7 more contest certificates piled behind",
       caps: {
