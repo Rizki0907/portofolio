@@ -474,7 +474,7 @@
 .cover-top strong { display: block; font-family: var(--font-display); font-size: var(--text-lg); }
 .cover-top span { font-size: var(--text-xs); color: var(--color-muted); }
 
-.cover-copy { position: absolute; left: 48px; top: 112px; width: 640px; z-index: 4; display: flex; flex-direction: column; gap: var(--space-md); }
+.cover-copy { position: absolute; left: 48px; top: 112px; width: 604px; z-index: 4; display: flex; flex-direction: column; gap: var(--space-md); }
 .cover-copy .chip { align-self: flex-start; padding: var(--space-xs) var(--space-md); font-size: var(--text-sm); background: var(--color-amber-soft); color: var(--color-amber-ink); }
 
 .cover-name {
@@ -623,6 +623,8 @@
 .s3-tag { left: 0; top: 404px; padding: var(--space-md) var(--space-lg); border-radius: var(--radius-card); background: var(--color-teal-deep); color: var(--color-on-deep); }
 .s3-tag strong { display: block; font-family: var(--font-display); font-size: var(--text-xl); }
 .s3-tag span { font-size: var(--text-sm); color: var(--color-amber); font-weight: 700; }
+.s3-dots { left: 320px; top: 420px; width: 144px; height: 112px; background-image: radial-gradient(var(--color-dot) 2px, transparent 2.5px); background-size: 16px 16px; }
+.s3-ring { left: 530px; top: 34px; width: 180px; height: 180px; border-radius: var(--radius-pill); border: 2px dashed var(--color-dot); }
 
 /* ---------- Slide 4: DKP ---------- */
 .s4-text { left: 0; top: 0; width: 440px; display: flex; flex-direction: column; gap: var(--space-md); }
@@ -734,8 +736,9 @@
 .outro-panel { position: absolute; left: 0; top: 0; width: 470px; height: 720px; background: var(--color-teal-deep); color: var(--color-on-deep); z-index: 1; overflow: hidden; }
 .outro-panel::before { content: ""; position: absolute; left: 60px; top: 140px; width: 360px; height: 360px; border-radius: var(--radius-pill); background: var(--color-teal); box-shadow: 0 0 0 28px var(--color-halo-deep-1), 0 0 0 64px var(--color-halo-deep-2); }
 .outro-panel::after { content: ""; position: absolute; right: 24px; top: 24px; width: 136px; height: 136px; background-image: radial-gradient(var(--color-ghost-deep) 2px, transparent 2.5px); background-size: 16px 16px; }
-.outro-ghost { position: absolute; left: 24px; top: 40px; z-index: 2; font-family: var(--font-display); font-size: 8.5rem; font-weight: 700; line-height: 0.9; color: transparent; -webkit-text-stroke: 2px var(--color-ghost-deep); user-select: none; }
-.outro-photo { position: absolute; left: 0; bottom: 0; width: 470px; height: 600px; z-index: 3; object-fit: cover; object-position: center bottom; }
+.outro-ghost { position: absolute; left: 32px; top: 34px; z-index: 2; font-family: var(--font-display); font-size: 8rem; font-weight: 700; line-height: 0.9; color: transparent; -webkit-text-stroke: 2px var(--color-ghost-deep); user-select: none; }
+.outro-arch { position: absolute; left: 55px; top: 158px; width: 360px; height: 470px; z-index: 3; border-radius: 180px 180px 24px 24px; overflow: hidden; border: 3px solid var(--color-amber); box-shadow: var(--shadow-photo); }
+.outro-photo { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 .outro-copy { position: absolute; left: 534px; top: 76px; width: 660px; z-index: 4; display: flex; flex-direction: column; gap: var(--space-xl); }
 .outro-title { font-size: 3.5rem; font-weight: 700; line-height: 1.02; letter-spacing: var(--tracking-display); }
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm) var(--space-lg); }

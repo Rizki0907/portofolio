@@ -313,11 +313,17 @@ export function App() {
             ))}
           </div>
 
-          <span className="sticker abs" style={{ left: 668, top: 336, zIndex: 5, transform: "rotate(-7deg)" }}>
+          <span className="sticker abs" style={{ left: 682, top: 328, zIndex: 5, transform: "rotate(-6deg)" }}>
             {s1.stickerA}
           </span>
-          <span className="sticker sticker--teal abs" style={{ left: 1052, top: 96, zIndex: 5, transform: "rotate(5deg)" }}>
+          <span className="sticker sticker--teal abs" style={{ left: 1036, top: 82, zIndex: 5, transform: "rotate(5deg)" }}>
             {s1.stickerB}
+          </span>
+          <span className="sticker sticker--teal abs" style={{ left: 1052, top: 438, zIndex: 5, transform: "rotate(-4deg)" }}>
+            {s1.stickerC}
+          </span>
+          <span className="sticker abs" style={{ left: 642, top: 486, zIndex: 5, transform: "rotate(4deg)" }}>
+            {s1.stickerD}
           </span>
           <div className="cover-pill">
             <strong>{s1.role2}</strong>
@@ -378,6 +384,8 @@ export function App() {
         {/* 03 Organization */}
         <Slide idx={2} variant="v2" title={s3.title} context={s3.context}>
           <div className="slide__body">
+            <div className="abs s3-dots" />
+            <div className="abs s3-ring" />
             <div className="abs s3-text">
               <div className="org-id">
                 <img src="./assets/org/himasada.png" alt="HIMASADA" />
@@ -459,13 +467,9 @@ export function App() {
                 <strong>{s5.ta.role}</strong>
                 <span>{s5.ta.org}</span>
               </div>
-              <div className="ta-row">
-                <div style={{ position: "relative", width: 270, height: 380 }}>
-                  <Photo src="./assets/docs/asdos-class.jpg" cap={s5.ta.cap} w={250} ar={0.75} tilt={-1.5} pos={{ left: 0, top: 4 }} onZoom={setLightbox} />
-                </div>
-                <Bullets items={s5.ta.bullets} />
-              </div>
+              <Shot src="./assets/docs/asdos-class-wide.jpg" cap={s5.ta.cap} w={500} ar={1.78} onZoom={setLightbox} />
               <Stats items={s5.ta.stats} />
+              <Bullets items={s5.ta.bullets} />
             </div>
           </div>
         </Slide>
@@ -634,8 +638,10 @@ export function App() {
         <Slide idx={9} variant="v4" footer="num">
           <div className="outro-panel">
             <div className="outro-ghost" aria-hidden="true">{s10.ghost}</div>
+            <div className="outro-arch">
+              <img className="outro-photo" src="./assets/piji3.png" alt="Rizki Piji Fathoni" />
+            </div>
           </div>
-          <img className="outro-photo" src="./assets/piji5.png" alt="Rizki Piji Fathoni" />
           <div className="outro-copy">
             <h2 className="outro-title">{s10.title}</h2>
             <p className="lead">{s10.desc}</p>
