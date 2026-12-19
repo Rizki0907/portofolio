@@ -1,71 +1,61 @@
 :root {
-  --text-xs: 0.76rem;
-  --text-sm: 0.85rem;
-  --text-md: 0.94rem;
-  --text-lg: 1.08rem;
-  --text-xl: 1.32rem;
-  --text-2xl: 1.7rem;
-  --text-3xl: 2.15rem;
-  --text-display-s: clamp(1.65rem, 2.1vw + 0.35rem, 2.25rem);
-  --text-display: clamp(2.3rem, 3.4vw + 0.45rem, 3.45rem);
-  --text-section: clamp(1.38rem, 1.7vw + 0.28rem, 1.92rem);
-  --text-title: clamp(1.02rem, 0.5vw + 0.7rem, 1.2rem);
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.625rem;
+  --text-3xl: 2rem;
+  --text-stat: 2.75rem;
+  --text-name: 4.75rem;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Light Editorial & Data-Craft Palette */
-  --color-paper: oklch(98.6% 0.004 95);
-  --color-paper-2: oklch(95.4% 0.018 186);
-  --color-paper-3: oklch(99.4% 0.005 186);
-  --color-tint-blue: oklch(95.6% 0.022 246);
-  --color-tint-amber: oklch(96.4% 0.028 82);
-  --color-tint-mint: oklch(94.8% 0.024 166);
+  /* Marine teal + amber on warm paper: one hue family, one spot colour */
+  --color-paper: oklch(97.8% 0.012 95);
+  --color-surface: oklch(99.2% 0.006 95);
+  --color-mint: oklch(94.6% 0.03 188);
+  --color-mint-2: oklch(89.5% 0.052 190);
+  --color-teal: oklch(45% 0.1 196);
+  --color-teal-deep: oklch(31% 0.068 205);
+  --color-on-deep: oklch(96.5% 0.018 95);
+  --color-on-deep-2: oklch(86% 0.035 190);
+  --color-amber: oklch(79% 0.15 80);
+  --color-amber-soft: oklch(94.5% 0.05 86);
+  --color-amber-ink: oklch(42% 0.09 65);
 
-  --color-ink: oklch(20% 0.028 228);
-  --color-ink-2: oklch(34% 0.022 224);
-  --color-muted: oklch(47% 0.016 218);
-  --color-rule: oklch(86.5% 0.015 206);
+  --color-ink: oklch(22% 0.03 215);
+  --color-ink-2: oklch(35% 0.026 215);
+  --color-muted: oklch(47% 0.022 215);
+  --color-rule: oklch(86% 0.02 195);
+  --color-focus: oklch(52% 0.14 192);
 
-  /* Structured Chromatic Accents */
-  --color-accent: oklch(44% 0.135 186);
-  --color-accent-bright: oklch(58% 0.145 190);
-  --color-accent-soft: oklch(91.5% 0.042 184);
-  --color-accent-ink: oklch(99% 0.003 184);
-  --color-focus: oklch(50% 0.16 188);
+  /* Graphic layer */
+  --color-dot: oklch(50% 0.09 192 / 0.3);
+  --color-halo-1: oklch(90% 0.045 190 / 0.5);
+  --color-halo-2: oklch(92% 0.035 190 / 0.32);
+  --color-halo-deep-1: oklch(38% 0.07 204);
+  --color-halo-deep-2: oklch(34% 0.068 205);
+  --color-ghost: oklch(46% 0.1 196 / 0.42);
+  --color-ghost-deep: oklch(96% 0.02 95 / 0.3);
 
-  --color-cobalt: oklch(46% 0.165 252);
-  --color-cobalt-soft: oklch(92.4% 0.038 250);
-
-  --color-award: oklch(46% 0.135 66);
-  --color-award-bright: oklch(68% 0.155 76);
-  --color-award-soft: oklch(93.8% 0.048 80);
-
-  /* Subtle Geometric & Texture Layer */
-  --color-dot: oklch(46% 0.08 190 / 0.12);
-  --color-dot-blue: oklch(48% 0.11 250 / 0.11);
-  --color-ring-teal: oklch(56% 0.13 186 / 0.24);
-  --color-ring-cobalt: oklch(56% 0.14 252 / 0.20);
-  --color-ring-amber: oklch(68% 0.14 74 / 0.26);
-  --color-chart-track: oklch(90.5% 0.016 205);
-
-  /* Outer Luminous Stage & Print */
-  --color-stage: oklch(92.5% 0.014 202);
-  --color-stage-border: oklch(83.5% 0.018 204);
-  --color-toolbar-bg: oklch(99.5% 0.002 200 / 0.94);
-  --color-qr-bg: oklch(99.4% 0.005 186);
-  --color-qr-fg: oklch(20% 0.028 228);
-  --color-scrim: oklch(20% 0.025 224 / 0.72);
-  --shadow-slide: 0 18px 46px oklch(36% 0.035 212 / 0.13);
-  --shadow-elevated: 0 6px 18px oklch(34% 0.03 212 / 0.08);
-  --shadow-stack: 0 10px 24px oklch(28% 0.03 215 / 0.16);
+  --color-stage: oklch(92.5% 0.016 200);
+  --color-stage-border: oklch(84% 0.02 200);
+  --color-toolbar-bg: oklch(98.6% 0.006 195 / 0.94);
+  --color-qr-bg: oklch(99.2% 0.006 95);
+  --color-qr-fg: oklch(22% 0.03 215);
+  --color-scrim: oklch(20% 0.03 215 / 0.74);
+  --shadow-slide: 0 18px 46px oklch(36% 0.04 205 / 0.16);
+  --shadow-photo: 0 10px 22px oklch(30% 0.05 205 / 0.24);
+  --shadow-soft: 0 4px 12px oklch(30% 0.05 205 / 0.14);
 
   --font-display: "Clash Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  --font-outlier: var(--font-display);
-  --radius-card: 12px;
-  --radius-sm: 7px;
+  --radius-card: 20px;
+  --radius-photo: 6px;
+  --radius-sm: 8px;
   --radius-pill: 999px;
-  --tracking-display: -0.028em;
+  --tracking-display: -0.03em;
 
   --space-3xs: 2px;
   --space-2xs: 4px;
@@ -76,17 +66,9 @@
   --space-xl: 32px;
   --space-2xl: 48px;
   --dur-micro: 120ms;
-  --container: 1280px;
   --gutter: 24px;
   --z-base: 1;
-  --z-raised: 10;
   --z-sticky-nav: 300;
   --z-modal: 400;
   --rule-hair: 1px;
-}
-
-@media screen and (max-width: 64rem) {
-  :root {
-    --gutter: 14px;
-  }
 }
